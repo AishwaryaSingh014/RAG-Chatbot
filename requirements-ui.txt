@@ -1,0 +1,12 @@
+# The Streamlit front end only. Deliberately NOT in requirements.txt.
+#
+# The API and the worker never import `ui/`, so a headless box should not have to
+# install a web framework, pyarrow and pydeck to run the ingestion pipeline. Install
+# this only where you actually want the UI:
+#
+#   .venv/bin/python -m pip install -r requirements-ui.txt
+#   ./scripts/run_ui.sh
+#
+# httpx is already pinned in requirements.txt (the Ollama client uses it), so it is not
+# repeated here.
+streamlit==1.42.0

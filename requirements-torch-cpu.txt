@@ -1,0 +1,12 @@
+# Install this FIRST, before requirements.txt:
+#
+#   pip install -r requirements-torch-cpu.txt
+#   pip install -r requirements.txt
+#
+# Order matters. Docling and sentence-transformers both depend on torch. If
+# requirements.txt is installed first, pip resolves torch from PyPI and pulls the
+# CUDA build plus its bundled nvidia-* wheels (~2 GB) even on a CPU-only machine.
+# Installing the CPU wheel first leaves the requirement already satisfied.
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.12.0
+torchvision==0.27.0

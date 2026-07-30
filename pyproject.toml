@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-rag"
+version = "0.1.0"
+description = "Document ingestion pipeline: upload -> Docling parse -> chunk -> embed -> pgvector"
+requires-python = ">=3.12"
+# Runtime dependencies are pinned in requirements.txt / requirements-torch-cpu.txt.
+# They are deliberately NOT duplicated here: torch must be installed from the CPU
+# wheel index first, which a [project.dependencies] list cannot express.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Tier 1 needs neither Postgres nor the embedding model; tier 2 needs Postgres;
+# tier 3 loads the model. `pytest -m "not slow"` skips tier 3.
+markers = [
+    "slow: loads the embedding model or runs a real Docling conversion",
+    "db: requires a live Postgres with pgvector",
+    "llm: requires a live Ollama server with CHAT_MODEL pulled",
+]
+filterwarnings = ["ignore::DeprecationWarning:docling.*"]
